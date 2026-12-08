@@ -1,0 +1,4 @@
+interface:
+  display_name: "Performance Audit"
+  short_description: "Manual codebase performance audit playbook"
+  default_prompt: "Use $performance-audit to audit this codebase for concrete performance risks and prioritize the findings."
