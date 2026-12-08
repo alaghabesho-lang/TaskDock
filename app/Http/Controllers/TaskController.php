@@ -15,12 +15,16 @@ class TaskController extends Controller
     public function index()
     {
         //
-        $tasks = auth()->user()->allTasksCreated;
+        $tasks = auth()->user()->allTasksCreated()
+            ->with(['project', 'assignee'])
+            ->get();
         return view('tasks.index', compact('tasks'));
     }
 
     public function myTasks(){
-        $tasks = auth()->user()->assignedTasks;
+        $tasks = auth()->user()->assignedTasks()
+            ->with('project')
+            ->get();
         $overdueTasks = $tasks->where('due_date', '<', Carbon::today())
                           ->where('status', '!=', 'completed')
                           ->count();
