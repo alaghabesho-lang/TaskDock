@@ -64,6 +64,8 @@ class ProjectController extends Controller
     public function edit(Project $project)
     {
         //
+        abort_unless($project->user_id === auth()->id(), 403);
+
         return view('projects.edit', compact('project'));
     }
 
@@ -73,13 +75,14 @@ class ProjectController extends Controller
     public function update(Request $request, Project $project)
     {
         //
+        abort_unless($project->user_id === auth()->id(), 403);
+
         $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'nullable|string',
             'status' => 'required|in:active,completed,archived',
         ]);
         $project->update([
-            'user_id' => auth()->id(),
             'title' => $request->title,
             'description' => $request->description,
             'status' => $request->status,

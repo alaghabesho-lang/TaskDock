@@ -42,8 +42,10 @@ Route::get('/projects/create', [ProjectController::class, 'create'])->middleware
 Route::post('/projects', [ProjectController::class, 'store'])->middleware(['auth', 'admin'])->name('projects.store');
 Route::delete('projects/{project}', [ProjectController::class, 'destroy'])->middleware(['auth', 'admin'])->name('projects.destroy');
 Route::get('/projects/{project}/edit', [ProjectController::class, 'edit'])
+    ->middleware(['auth', 'admin'])
     ->name('projects.edit');
 Route::put('/projects/{project}', [ProjectController::class, 'update'])
+    ->middleware(['auth', 'admin'])
     ->name('projects.update');
 
 Route::get('/adminspace', [AdminCreatedUserController::class, 'index'])->middleware(['auth', 'admin'])->name('adminspace.index');
