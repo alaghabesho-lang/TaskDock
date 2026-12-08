@@ -17,7 +17,10 @@ class AdminCreatedUserController extends Controller
     public function index()
     {
         //
-        $users = auth()->user()->createdUsers;
+        $users = auth()->user()
+            ->createdUsers()
+            ->with('teamProjects')
+            ->get();
         $usersWithProjects = 0;
         $usersWithNoProjects = 0;
         foreach($users as $user){
