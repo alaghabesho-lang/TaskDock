@@ -13,6 +13,66 @@ I built TaskDock as a practical Laravel project to strengthen my backend and ful
 
 The project focuses on authentication, role-based access control, CRUD operations, database relationships, task assignment, validation, and building a structured Laravel application from scratch.
 
+## 🚀 Run Locally
+
+### Requirements
+
+- PHP 8.1 or newer within PHP 8.x (the project requires `^8.1`); the lockfile uses Laravel Framework 10.50.2.
+- Composer.
+- Node.js and npm for the Vite frontend assets.
+- A local MySQL database. The provided `.env.example` uses MySQL on `127.0.0.1:3306` with a database named `laravel`; configure the database name and credentials in your local `.env` to match your local server.
+
+### Install and configure
+
+From the project directory, install the PHP dependencies. If you do not already have a local `.env`, copy the example and generate an application key:
+
+```powershell
+composer install
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+php artisan key:generate
+```
+
+On macOS or Linux, use `test -f .env || cp .env.example .env` instead of the PowerShell copy command.
+
+Before migrating, create an empty database on your local MySQL server and update the `DB_*` values in `.env` if needed. Do not point these settings at a production database.
+
+```powershell
+php artisan migrate
+```
+
+### Install and run frontend assets
+
+The Blade layout loads CSS and JavaScript through `@vite`, so install the npm packages and start the Vite development server in a separate terminal:
+
+```powershell
+npm ci
+npm run dev
+```
+
+For a compiled asset build instead, run `npm run build`.
+
+### Start the application
+
+In another terminal, run:
+
+```powershell
+php artisan serve
+```
+
+Open the local URL printed by Artisan (typically `http://127.0.0.1:8000`).
+
+### Demo accounts
+
+There are no seeded demo accounts or documented demo credentials. `DatabaseSeeder` contains only commented-out examples and does not create users. Register through the application to create a regular user account.
+
+### Run tests
+
+```powershell
+php artisan test
+```
+
+The PHPUnit configuration sets the test environment to SQLite in-memory (`DB_CONNECTION=sqlite` and `DB_DATABASE=:memory:`). Automated tests therefore use a temporary database rather than the MySQL database configured in `.env`.
+
 ## ✨ Features
 
 ### 🔐 Authentication
