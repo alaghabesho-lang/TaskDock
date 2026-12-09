@@ -10,7 +10,7 @@ The two recorded eager-loading changes address the N+1 patterns A-05 and A-06. A
 ## A-05 â€” Task list N+1 queries
 
 - **Status:** **Resolved** â€” Medium.
-- **Evidence:** [TaskController@index](../app/Http/Controllers/TaskController.php) eager-loads `project` and `assignee` for the admin task list. `myTasks` eager-loads `project`. The views access `project.title` and, on the admin list, `assignee.name` inside loops in [tasks/index.blade.php](resources/views/tasks/index.blade.php) and [tasks/mytasks.blade.php](resources/views/tasks/mytasks.blade.php).
+- **Evidence:** [TaskController@index](../app/Http/Controllers/TaskController.php) eager-loads `project` and `assignee` for the admin task list. `myTasks` eager-loads `project`. The views access `project.title` and, on the admin list, `assignee.name` inside loops in [tasks/index.blade.php](../resources/views/tasks/index.blade.php) and [tasks/mytasks.blade.php](../resources/views/tasks/mytasks.blade.php).
 - **Change:** Eloquent `with()` loads the relationships in batches rather than resolving them once for every task.
 - **Recorded measurement:** `DB::listen` counted `SELECT` statements while requesting each list using SQLite `:memory:` and synthetic test records (three tasks, a project, and an assignee). These are query counts, not response-time measurements.
 

@@ -1,7 +1,9 @@
 # TaskDock Improvements and Follow-up Plan
 
 **Fix history:** 2026-12-08.
-**Evidence basis:** Current repository source/tests, `docs/audit-report.md`, and local Git history. No application changes were made for this submission.
+**Evidence basis:** Current repository source/tests, `audit-report.md`, and local Git history.
+
+No additional application-code changes were made while preparing this follow-up report; the implemented fixes are documented below with their original commits and validation evidence.
 
 ## Implemented and verified improvements
 

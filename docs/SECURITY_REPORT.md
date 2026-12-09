@@ -5,7 +5,7 @@
 
 ## Methodology and limitations
 
-The review traced routes through middleware and controllers to models, migrations, Blade views, and feature tests. Findings are labeled as resolved, open/conditional, or hardening based on the recorded audit and current source. No exploit attempts, production requests, database writes, or external services were used. The existing [audit history](docs/audit-report.md) distinguishes initial findings from later remediation.
+The review traced routes through middleware and controllers to models, migrations, Blade views, and feature tests. Findings are labeled as resolved, open/conditional, or hardening based on the recorded audit and current source. No exploit attempts, production requests, database writes, or external services were used. The existing [audit history](audit-report.md) distinguishes initial findings from later remediation.
 
 ## Findings
 
