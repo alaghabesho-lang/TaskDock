@@ -6,7 +6,7 @@
 
 ## Test environment and full-suite run history
 
-[phpunit.xml](phpunit.xml) configures `APP_ENV=testing`, `DB_CONNECTION=sqlite`, and `DB_DATABASE=:memory:`. It also uses array-backed cache, mail, and session settings and the sync queue. Two full-suite runs are documented as historical records:
+[phpunit.xml](../phpunit.xml) configures `APP_ENV=testing`, `DB_CONNECTION=sqlite`, and `DB_DATABASE=:memory:`. It also uses array-backed cache, mail, and session settings and the sync queue. Two full-suite runs are documented as historical records:
 
 - **Earlier documented run (2026-12-08):** `php artisan test` completed with 35 tests, 97 assertions, 0 failures, and a duration of 25.49 seconds.
 - **Later post-fix re-audit run:** `php artisan test --do-not-cache-result` completed with 35 tests, 97 assertions, 0 failures, and a duration of 6.56 seconds.
@@ -17,20 +17,20 @@ Both runs used the configured test environment and passed the same 35 tests with
 
 | Test file | Behavior represented |
 |---|---|
-| [RegistrationTest.php](tests/Feature/Auth/RegistrationTest.php) | Registration creates an authenticated account and asserts its role is `user`. |
-| [ProjectAuthorizationTest.php](tests/Feature/ProjectAuthorizationTest.php) | Guests and non-admins are denied; owner admin can edit; another admin receives 403; update preserves owner. |
-| [DashboardAuthorizationTest.php](tests/Feature/DashboardAuthorizationTest.php) | Guest redirects to login; authenticated user can access; source defines one dashboard route. |
-| [TaskListEagerLoadingTest.php](tests/Feature/TaskListEagerLoadingTest.php) | Required task relations are loaded and list SELECT counts remain fixed at 3 and 2. |
-| [AuthenticationTest.php](tests/Feature/Auth/AuthenticationTest.php) | Login screen, successful/failed authentication, and logout. |
-| [PasswordResetTest.php](tests/Feature/Auth/PasswordResetTest.php), [PasswordUpdateTest.php](tests/Feature/Auth/PasswordUpdateTest.php), [PasswordConfirmationTest.php](tests/Feature/Auth/PasswordConfirmationTest.php) | Password reset, update, and confirmation flows. |
-| [EmailVerificationTest.php](tests/Feature/Auth/EmailVerificationTest.php) | Signed verification link success and invalid-hash behavior. |
-| [ProfileTest.php](tests/Feature/ProfileTest.php) | Profile update, email verification state, account deletion, and current-password check. |
+| [RegistrationTest.php](../tests/Feature/Auth/RegistrationTest.php) | Registration creates an authenticated account and asserts its role is `user`. |
+| [ProjectAuthorizationTest.php](../tests/Feature/ProjectAuthorizationTest.php) | Guests and non-admins are denied; owner admin can edit; another admin receives 403; update preserves owner. |
+| [DashboardAuthorizationTest.php](../tests/Feature/DashboardAuthorizationTest.php) | Guest redirects to login; authenticated user can access; source defines one dashboard route. |
+| [TaskListEagerLoadingTest.php](../tests/Feature/TaskListEagerLoadingTest.php) | Required task relations are loaded and list SELECT counts remain fixed at 3 and 2. |
+| [AuthenticationTest.php](../tests/Feature/Auth/AuthenticationTest.php) | Login screen, successful/failed authentication, and logout. |
+| [PasswordResetTest.php](../tests/Feature/Auth/PasswordResetTest.php), [PasswordUpdateTest.php](../tests/Feature/Auth/PasswordUpdateTest.php), [PasswordConfirmationTest.php](../tests/Feature/Auth/PasswordConfirmationTest.php) | Password reset, update, and confirmation flows. |
+| [EmailVerificationTest.php](../tests/Feature/Auth/EmailVerificationTest.php) | Signed verification link success and invalid-hash behavior. |
+| [ProfileTest.php](../tests/Feature/ProfileTest.php) | Profile update, email verification state, account deletion, and current-password check. |
 
 The route verification recorded in the audit ran `php artisan route:list --path=dashboard -v` and showed one `GET|HEAD dashboard` route with `web` and `Authenticate` middleware. It is separate from PHPUnit assertions.
 
-## A-12 — Coverage remains incomplete
+## A-12 â€” Coverage remains incomplete
 
-**Status: Low — Partially Resolved.** Tests were added for several previous high-priority fixes, but passing totals must not be interpreted as comprehensive functional coverage.
+**Status: Low â€” Partially Resolved.** Tests were added for several previous high-priority fixes, but passing totals must not be interpreted as comprehensive functional coverage.
 
 The current suite does not provide equivalent feature coverage for:
 
