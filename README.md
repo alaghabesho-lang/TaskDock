@@ -9,9 +9,15 @@ It allows administrators to manage users, projects, and tasks, while team member
 
 ## 📌 About The Project
 
-I built TaskDock as a practical Laravel project to strengthen my backend and full-stack development skills.
+TaskDock is based on an existing Laravel task and project management application originally published by [Abelhad](https://github.com/Abelhad/TaskDock).
 
-The project focuses on authentication, role-based access control, CRUD operations, database relationships, task assignment, validation, and building a structured Laravel application from scratch.
+I used the original project as the starting point, then reviewed, tested, and improved its code as part of a Laravel code auditing assignment.
+
+The work focused on authentication, authorization, security vulnerabilities, database optimization, application performance, code quality, and automated testing.
+
+The repository documents the original audit findings, their validation, implemented fixes, and the testing evidence used to verify the improvements.
+
+**Original project:** https://github.com/Abelhad/TaskDock
 
 ## 🚀 Run Locally
 
@@ -199,3 +205,15 @@ User
 └── Is assigned → Tasks
         │
         └── Belongs to → Project
+
+
+## Assignment Audit Evidence
+
+- [Full Audit History](docs/audit-report.md)
+- [Security Audit](docs/SECURITY_REPORT.md)
+- [Performance Audit](docs/PERFORMANCE_REPORT.md)
+- [Database Review](docs/DATABASE_REPORT.md)
+- [Code Review](docs/CODE_REVIEW_REPORT.md)
+- [Testing and QA](docs/TESTING_REPORT.md)
+- [Improvements and Fixes](docs/IMPROVEMENTS.md)
+- [Task 4 Validation](docs/VALIDATION_REPORT.md)

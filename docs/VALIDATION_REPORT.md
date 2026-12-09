@@ -3,8 +3,14 @@
 **Project:** TaskDock
 **Validation date:** 2026-12-09
 **Validation approach:** Review of the committed Laravel source, migrations, routes, feature tests, recorded SQLite measurements, and Git history. No production system, live database, or external service was accessed. Historical findings are distinguished from the current post-fix state.
+## Original Project Source
 
-## 1. Validation of AI-Agent Findings
+The project used for this assignment is based on the original TaskDock repository:
+
+https://github.com/Abelhad/TaskDock
+
+The repository was cloned and used as the starting point for the audit, validation, testing, and improvements documented in this submission.
+## 1. Validation of Selected AI-Agent Findings
 
 ### A-01 – Public registration could assign administrator privileges
 - **Priority:** Critical (historical); **Current status:** Resolved.
