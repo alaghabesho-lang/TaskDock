@@ -28,9 +28,9 @@ Both runs used the configured test environment and passed the same 35 tests with
 
 The route verification recorded in the audit ran `php artisan route:list --path=dashboard -v` and showed one `GET|HEAD dashboard` route with `web` and `Authenticate` middleware. It is separate from PHPUnit assertions.
 
-## A-12 â€” Coverage remains incomplete
+## A-12 — Coverage remains incomplete
 
-**Status: Low â€” Partially Resolved.** Tests were added for several previous high-priority fixes, but passing totals must not be interpreted as comprehensive functional coverage.
+**Status: Low — Partially Resolved.** Tests were added for several previous high-priority fixes, but passing totals must not be interpreted as comprehensive functional coverage.
 
 The current suite does not provide equivalent feature coverage for:
 

@@ -9,11 +9,11 @@ No additional application-code changes were made while preparing this follow-up 
 
 | Finding | Original issue | Implemented change and evidence | Validation evidence | Commit |
 |---|---|---|---|---|
-| A-01 â€” Critical, Resolved | Public registration omitted role while the users migration defaulted to `admin`. | [RegisteredUserController](../app/Http/Controllers/Auth/RegisteredUserController.php) sets `role` to `user`; [users migration](../database/migrations/2014_10_12_000000_create_users_table.php) defaults to `user`. | [RegistrationTest](../tests/Feature/Auth/RegistrationTest.php) asserts persisted role is `user`; included in latest full suite. | `0473f20` |
+| A-01 — Critical, Resolved | Public registration omitted role while the users migration defaulted to `admin`. | [RegisteredUserController](../app/Http/Controllers/Auth/RegisteredUserController.php) sets `role` to `user`; [users migration](../database/migrations/2014_10_12_000000_create_users_table.php) defaults to `user`. | [RegistrationTest](../tests/Feature/Auth/RegistrationTest.php) asserts persisted role is `user`; included in latest full suite. | `0473f20` |
 | A-02 — High, Resolved | Project edit/update lacked authentication/authorization and could change owner. | [routes/web.php](../routes/web.php) protects edit/update; [ProjectController](../app/Http/Controllers/ProjectController.php) checks owner in both operations and excludes `user_id` from update fields. | [ProjectAuthorizationTest](../tests/Feature/ProjectAuthorizationTest.php) covers guest, non-admin, own project, another admin's project, and owner preservation; included in latest full suite. | `f3f5927` |
-| A-03 â€” Medium, Resolved | Duplicate `/dashboard` route could result in an unauthenticated route. | [routes/web.php](../routes/web.php) now has one `auth`-protected dashboard definition. | [DashboardAuthorizationTest](../tests/Feature/DashboardAuthorizationTest.php); route listing showed one route with `web` and `Authenticate`. | `0ad261b` |
-| A-05 â€” Medium, Resolved | Task list Blade loops accessed project and assignee relations lazily. | [TaskController](../app/Http/Controllers/TaskController.php) eager-loads the relations used by each list; [TaskListEagerLoadingTest](../tests/Feature/TaskListEagerLoadingTest.php) checks relations and counts. | SQLite in-memory, synthetic test records, `DB::listen` SELECT count: admin list 7â†’3; My Tasks 4â†’2. No response-time claim. | `6587f1b` |
-| A-06 â€” Medium, Resolved | Admin-created user page loaded `teamProjects` separately while iterating users. | [AdminCreatedUserController](../app/Http/Controllers/AdminCreatedUserController.php) uses `createdUsers()->with('teamProjects')->get()`. | Recorded synthetic SQLite in-memory comparison below; functional user/project counts remained the same. No dedicated current test targets this query count. | `aa60999` |
+| A-03 — Medium, Resolved | Duplicate `/dashboard` route could result in an unauthenticated route. | [routes/web.php](../routes/web.php) now has one `auth`-protected dashboard definition. | [DashboardAuthorizationTest](../tests/Feature/DashboardAuthorizationTest.php); route listing showed one route with `web` and `Authenticate`. | `0ad261b` |
+| A-05 — Medium, Resolved | Task list Blade loops accessed project and assignee relations lazily. | [TaskController](../app/Http/Controllers/TaskController.php) eager-loads the relations used by each list; [TaskListEagerLoadingTest](../tests/Feature/TaskListEagerLoadingTest.php) checks relations and counts. | SQLite in-memory, synthetic test records, `DB::listen` SELECT count: admin list 7→3; My Tasks 4→2. No response-time claim. | `6587f1b` |
+| A-06 — Medium, Resolved | Admin-created user page loaded `teamProjects` separately while iterating users. | [AdminCreatedUserController](../app/Http/Controllers/AdminCreatedUserController.php) uses `createdUsers()->with('teamProjects')->get()`. | Recorded synthetic SQLite in-memory comparison below; functional user/project counts remained the same. No dedicated current test targets this query count. | `aa60999` |
 
 ## Recorded before/after measurements
 
@@ -34,14 +34,14 @@ The recorded reductions are 60% fewer SELECT queries and approximately 65.8% les
 
 | Finding | Current status | Follow-up |
 |---|---|---|
-| A-04 â€” Admin resource scoping | **High â€” Needs Validation** | Confirm whether admins are globally privileged or isolated by creator/owner. If isolated, implement scoped authorization and cross-admin tests. |
-| A-07 â€” Unbounded collections/in-memory statistics | **Medium â€” Hardening** | Assess realistic record volumes; consider pagination and database aggregates where UX permits. |
-| A-08 â€” Migration rollback omits `created_by` reversal | **Medium â€” Open / Confirmed** | Add a reversible migration implementation only after checking engine compatibility; test rollback on a disposable database. |
-| A-09 â€” Admin role value lacks explicit validation | **Low â€” Hardening** | Validate the submitted role on the server and persist validated input. |
-| A-10 â€” Duplicate/already-attached project member | **Low â€” Hardening** | Make assignment idempotent or reject duplicates/already-linked users with clear validation and tests. |
-| A-11 â€” No explicit `project_id`-leading pivot index | **Low â€” Needs Validation** | Identify the deployed engine and inspect actual indexes/query plan before proposing schema changes. |
-| A-12 â€” Feature test coverage gaps | **Low â€” Partially Resolved** | Add coverage for task CRUD/ownership, project create/delete, project membership, admin user scope, and A-06 query behavior. |
-| A-13 â€” Cascading account/project deletion policy | **Medium â€” Needs Validation** | Confirm whether permanent deletion, archive, or ownership transfer is required before changing cascade behavior. |
+| A-04 — Admin resource scoping | **High — Needs Validation** | Confirm whether admins are globally privileged or isolated by creator/owner. If isolated, implement scoped authorization and cross-admin tests. |
+| A-07 — Unbounded collections/in-memory statistics | **Medium — Hardening** | Assess realistic record volumes; consider pagination and database aggregates where UX permits. |
+| A-08 — Migration rollback omits `created_by` reversal | **Medium — Open / Confirmed** | Add a reversible migration implementation only after checking engine compatibility; test rollback on a disposable database. |
+| A-09 — Admin role value lacks explicit validation | **Low — Hardening** | Validate the submitted role on the server and persist validated input. |
+| A-10 — Duplicate/already-attached project member | **Low — Hardening** | Make assignment idempotent or reject duplicates/already-linked users with clear validation and tests. |
+| A-11 — No explicit `project_id`-leading pivot index | **Low — Needs Validation** | Identify the deployed engine and inspect actual indexes/query plan before proposing schema changes. |
+| A-12 — Feature test coverage gaps | **Low — Partially Resolved** | Add coverage for task CRUD/ownership, project create/delete, project membership, admin user scope, and A-06 query behavior. |
+| A-13 — Cascading account/project deletion policy | **Medium — Needs Validation** | Confirm whether permanent deletion, archive, or ownership transfer is required before changing cascade behavior. |
 
 ## Limitations and recommended future work
 
