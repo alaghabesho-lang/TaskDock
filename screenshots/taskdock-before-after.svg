@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1460" role="img" aria-labelledby="title description">
+  <title id="title">TaskDock — Before vs. After Optimization</title>
+  <desc id="description">Verified TaskDock security, authorization, route, query optimization, and migration rollback improvements. Query counts are measured on SQLite in-memory test data.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#08111f"/>
+      <stop offset="1" stop-color="#101a2d"/>
+    </linearGradient>
+    <linearGradient id="blueGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2563eb"/>
+      <stop offset="1" stop-color="#38bdf8"/>
+    </linearGradient>
+    <style>
+      text { font-family: Inter, "Segoe UI", Arial, sans-serif; }
+      .muted { fill: #91a0b7; }
+      .white { fill: #f3f6fb; }
+      .small { font-size: 15px; }
+      .tiny { font-size: 13px; }
+      .card { fill: #111d30; stroke: #24344e; stroke-width: 1.5; }
+      .track { fill: #202c40; }
+      .before { fill: #fb7185; }
+      .after { fill: #34d399; }
+      .blue { fill: #60a5fa; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1460" fill="url(#background)"/>
+  <circle cx="1480" cy="90" r="220" fill="#1d4ed8" opacity=".08"/>
+  <circle cx="100" cy="1260" r="260" fill="#0ea5e9" opacity=".045"/>
+  <path d="M64 0h1472" stroke="#1e3a5f" stroke-width="2"/>
+
+  <g aria-label="TaskDock branding">
+    <rect x="64" y="52" width="48" height="48" rx="14" fill="url(#blueGlow)"/>
+    <path d="m77 76 8 8 16-18" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="126" y="74" class="white" font-size="17" font-weight="700" letter-spacing="2">TASKDOCK</text>
+    <text x="126" y="96" class="muted tiny" letter-spacing="1.5">FIXES &amp; OPTIMIZATION</text>
+  </g>
+  <g transform="translate(1305 60)">
+    <circle cx="9" cy="9" r="7" class="before"/>
+    <text x="24" y="14" class="muted small">Before</text>
+    <circle cx="118" cy="9" r="7" class="after"/>
+    <text x="133" y="14" class="muted small">After</text>
+  </g>
+
+  <text x="64" y="176" class="white" font-size="54" font-weight="750" letter-spacing="-1.5">Before vs. After Optimization</text>
+  <text x="66" y="216" class="muted" font-size="20">Verified changes across access control, route safety, database queries, and migration rollback.</text>
+  <rect x="64" y="246" width="1472" height="2" rx="1" fill="url(#blueGlow)" opacity=".8"/>
+
+  <text x="64" y="292" class="white" font-size="22" font-weight="700">MEASURED QUERY COUNTS</text>
+  <text x="1536" y="292" class="muted small" text-anchor="end">SELECT statements • SQLite in-memory • synthetic test data</text>
+
+  <g aria-label="Admin task list, seven SELECT queries before and three after">
+    <rect x="64" y="322" width="468" height="355" rx="20" class="card"/>
+    <rect x="88" y="346" width="66" height="28" rx="14" fill="#172f52"/>
+    <text x="121" y="365" text-anchor="middle" class="blue tiny" font-weight="700">A-05</text>
+    <text x="88" y="408" class="white" font-size="22" font-weight="650">Admin task list</text>
+    <text x="88" y="442" class="muted small">SELECT queries per list request</text>
+    <text x="88" y="489" class="before small" font-weight="650">BEFORE</text>
+    <rect x="88" y="502" width="320" height="17" rx="8.5" class="track"/>
+    <rect x="88" y="502" width="320" height="17" rx="8.5" class="before"/>
+    <text x="434" y="517" class="white" font-size="20" font-weight="700">7</text>
+    <text x="88" y="554" class="after small" font-weight="650">AFTER</text>
+    <rect x="88" y="567" width="320" height="17" rx="8.5" class="track"/>
+    <rect x="88" y="567" width="137" height="17" rx="8.5" class="after"/>
+    <text x="434" y="582" class="white" font-size="20" font-weight="700">3</text>
+    <text x="88" y="635" class="muted tiny">Eager-loads project and assignee relations</text>
+  </g>
+
+  <g aria-label="My Tasks list, four SELECT queries before and two after">
+    <rect x="566" y="322" width="468" height="355" rx="20" class="card"/>
+    <rect x="590" y="346" width="66" height="28" rx="14" fill="#172f52"/>
+    <text x="623" y="365" text-anchor="middle" class="blue tiny" font-weight="700">A-05</text>
+    <text x="590" y="408" class="white" font-size="22" font-weight="650">My Tasks list</text>
+    <text x="590" y="442" class="muted small">SELECT queries per list request</text>
+    <text x="590" y="489" class="before small" font-weight="650">BEFORE</text>
+    <rect x="590" y="502" width="320" height="17" rx="8.5" class="track"/>
+    <rect x="590" y="502" width="183" height="17" rx="8.5" class="before"/>
+    <text x="936" y="517" class="white" font-size="20" font-weight="700">4</text>
+    <text x="590" y="554" class="after small" font-weight="650">AFTER</text>
+    <rect x="590" y="567" width="320" height="17" rx="8.5" class="track"/>
+    <rect x="590" y="567" width="91" height="17" rx="8.5" class="after"/>
+    <text x="936" y="582" class="white" font-size="20" font-weight="700">2</text>
+    <text x="590" y="635" class="muted tiny">Eager-loads the project relation</text>
+  </g>
+
+  <g aria-label="Admin-created users, five SELECT queries before and two after">
+    <rect x="1068" y="322" width="468" height="355" rx="20" class="card"/>
+    <rect x="1092" y="346" width="66" height="28" rx="14" fill="#172f52"/>
+    <text x="1125" y="365" text-anchor="middle" class="blue tiny" font-weight="700">A-06</text>
+    <text x="1092" y="408" class="white" font-size="22" font-weight="650">Admin-created users</text>
+    <text x="1092" y="442" class="muted small">SELECT queries per list request</text>
+    <text x="1092" y="489" class="before small" font-weight="650">BEFORE</text>
+    <rect x="1092" y="502" width="320" height="17" rx="8.5" class="track"/>
+    <rect x="1092" y="502" width="229" height="17" rx="8.5" class="before"/>
+    <text x="1438" y="517" class="white" font-size="20" font-weight="700">5</text>
+    <text x="1092" y="554" class="after small" font-weight="650">AFTER</text>
+    <rect x="1092" y="567" width="320" height="17" rx="8.5" class="track"/>
+    <rect x="1092" y="567" width="91" height="17" rx="8.5" class="after"/>
+    <text x="1438" y="582" class="white" font-size="20" font-weight="700">2</text>
+    <text x="1092" y="625" class="muted tiny">Total SQL Query Time</text>
+    <text x="1508" y="625" text-anchor="end" class="white small" font-weight="650">0.76 ms → 0.26 ms</text>
+    <text x="1092" y="650" class="muted tiny">Functional counts unchanged: 3 with projects, 1 without</text>
+  </g>
+
+  <text x="64" y="730" class="white" font-size="22" font-weight="700">QUALITATIVE FIXES</text>
+  <text x="64" y="758" class="muted small">Verified behavior changes — no unsupported scores or percentages</text>
+
+  <g transform="translate(225 790)">
+    <rect width="605" height="34" rx="10" fill="#351c2a" stroke="#7f3043"/>
+    <circle cx="18" cy="17" r="5" class="before"/>
+    <text x="34" y="22" class="before small" font-weight="700" letter-spacing="1">BEFORE</text>
+  </g>
+  <g transform="translate(850 790)">
+    <rect width="686" height="34" rx="10" fill="#123329" stroke="#1d6a4e"/>
+    <circle cx="18" cy="17" r="5" class="after"/>
+    <text x="34" y="22" class="after small" font-weight="700" letter-spacing="1">AFTER</text>
+  </g>
+
+  <g aria-label="A-01 Registration role escalation, resolved">
+    <rect x="64" y="838" width="1472" height="112" rx="17" class="card"/>
+    <rect x="82" y="872" width="94" height="40" rx="12" fill="#172f52"/>
+    <text x="129" y="898" text-anchor="middle" class="blue small" font-weight="700">A-01</text>
+    <text x="204" y="879" class="white" font-size="17" font-weight="600">Public registration could inherit</text>
+    <text x="204" y="904" class="muted" font-size="16">the admin role from the database default.</text>
+    <path d="M824 854v80" stroke="#2b3a50" stroke-width="1.5"/>
+    <circle cx="873" cy="894" r="16" fill="#0f5139"/>
+    <path d="m865 894 6 6 11-13" fill="none" stroke="#6ee7b7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="903" y="879" class="white" font-size="17" font-weight="600">Registration explicitly assigns role=user;</text>
+    <text x="903" y="904" class="muted" font-size="16">the default and feature test enforce the safe role.</text>
+  </g>
+
+  <g aria-label="A-02 Project authorization and ownership, resolved">
+    <rect x="64" y="964" width="1472" height="112" rx="17" class="card"/>
+    <rect x="82" y="998" width="94" height="40" rx="12" fill="#172f52"/>
+    <text x="129" y="1024" text-anchor="middle" class="blue small" font-weight="700">A-02</text>
+    <text x="204" y="1005" class="white" font-size="17" font-weight="600">Project editing lacked consistent</text>
+    <text x="204" y="1030" class="muted" font-size="16">authentication and owner checks.</text>
+    <path d="M824 980v80" stroke="#2b3a50" stroke-width="1.5"/>
+    <circle cx="873" cy="1020" r="16" fill="#0f5139"/>
+    <path d="m865 1020 6 6 11-13" fill="none" stroke="#6ee7b7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="903" y="1005" class="white" font-size="17" font-weight="600">Protected routes and owner checks;</text>
+    <text x="903" y="1030" class="muted" font-size="16">updates preserve project ownership; feature-tested.</text>
+  </g>
+
+  <g aria-label="A-03 Duplicate dashboard route, resolved">
+    <rect x="64" y="1090" width="1472" height="112" rx="17" class="card"/>
+    <rect x="82" y="1124" width="94" height="40" rx="12" fill="#172f52"/>
+    <text x="129" y="1150" text-anchor="middle" class="blue small" font-weight="700">A-03</text>
+    <text x="204" y="1131" class="white" font-size="17" font-weight="600">Duplicate dashboard route could</text>
+    <text x="204" y="1156" class="muted" font-size="16">override the intended access middleware.</text>
+    <path d="M824 1106v80" stroke="#2b3a50" stroke-width="1.5"/>
+    <circle cx="873" cy="1146" r="16" fill="#0f5139"/>
+    <path d="m865 1146 6 6 11-13" fill="none" stroke="#6ee7b7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="903" y="1131" class="white" font-size="17" font-weight="600">One dashboard route remains, protected by auth;</text>
+    <text x="903" y="1156" class="muted" font-size="16">guest and authenticated access are tested.</text>
+  </g>
+
+  <g aria-label="A-08 Migration rollback correction, resolved">
+    <rect x="64" y="1216" width="1472" height="112" rx="17" class="card"/>
+    <rect x="82" y="1250" width="94" height="40" rx="12" fill="#172f52"/>
+    <text x="129" y="1276" text-anchor="middle" class="blue small" font-weight="700">A-08</text>
+    <text x="204" y="1257" class="white" font-size="17" font-weight="600">Rollback left the created_by</text>
+    <text x="204" y="1282" class="muted" font-size="16">column and foreign key behind.</text>
+    <path d="M824 1232v80" stroke="#2b3a50" stroke-width="1.5"/>
+    <circle cx="873" cy="1272" r="16" fill="#0f5139"/>
+    <path d="m865 1272 6 6 11-13" fill="none" stroke="#6ee7b7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="903" y="1257" class="white" font-size="17" font-weight="600">down() removes the column and foreign key;</text>
+    <text x="903" y="1282" class="muted" font-size="16">rollback/reapply verified on SQLite in-memory.</text>
+  </g>
+
+  <rect x="64" y="1360" width="1472" height="1" fill="#2b3a50"/>
+  <text x="64" y="1392" class="muted tiny">Measured query counts and SQL time are from local SQLite in-memory test data — not production or page-response benchmarks.</text>
+  <text x="1536" y="1392" text-anchor="end" class="muted tiny">TaskDock • Verified fixes only</text>
+</svg>

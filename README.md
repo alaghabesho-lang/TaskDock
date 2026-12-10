@@ -221,6 +221,11 @@ User
         └── Belongs to → Project
 ```
 
+## Before & After Improvements
+
+The infographic summarizes verified fixes and measured query-count changes. Performance measurements use local SQLite in-memory test data and are not production benchmarks.
+
+![TaskDock Before vs. After Optimization](screenshots/taskdock-before-after.svg)
 
 ## Assignment Audit Evidence
 
