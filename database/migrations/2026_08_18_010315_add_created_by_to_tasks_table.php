@@ -26,7 +26,10 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('tasks', function (Blueprint $table) {
-            //
+            if (Schema::getConnection()->getDriverName() !== 'sqlite') {
+                $table->dropForeign(['created_by']);
+            }
+            $table->dropColumn('created_by');
         });
     }
 };

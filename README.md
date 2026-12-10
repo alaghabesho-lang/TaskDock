@@ -19,6 +19,20 @@ The repository documents the original audit findings, their validation, implemen
 
 **Original project:** https://github.com/Abelhad/TaskDock
 
+## GitHub Copilot and audit skills
+
+The Laravel auditing and optimization work for this repository was performed with GitHub Copilot. The verified, read-only audits used the five installed skills under `.agents/skills/`:
+
+| Skill | Purpose | Installed path |
+|---|---|---|
+| `laravel-owasp-security` | Security, authorization, registration, validation, CSRF, and injection review | [`.agents/skills/laravel-owasp-security/`](.agents/skills/laravel-owasp-security/) |
+| `performance-audit` | Manual query, collection, and request-path performance review | [`.agents/skills/performance-audit/`](.agents/skills/performance-audit/) |
+| `laravel-database-optimization` | Eloquent relationships, eager loading, migrations, and database indexing review | [`.agents/skills/laravel-database-optimization/`](.agents/skills/laravel-database-optimization/) |
+| `laravel-patterns` | Laravel architecture, responsibility boundaries, and maintainability review | [`.agents/skills/laravel-patterns/`](.agents/skills/laravel-patterns/) |
+| `laravel-testing` | PHPUnit feature-test structure, isolation, and coverage review | [`.agents/skills/laravel-testing/`](.agents/skills/laravel-testing/) |
+
+Each skill was applied as source-review guidance or, for verifiable local checks, alongside existing Laravel/PHPUnit commands. These skills were not used to modify application code during an audit. The skill metadata and public sources are recorded in [`skills-lock.json`](skills-lock.json); the `.agents/skills/` folders are the installed skill files used here. `.github/skills/` is a separate collection and was not claimed as part of the previous `.agents/skills` audit.
+
 ## 🚀 Run Locally
 
 ### Requirements

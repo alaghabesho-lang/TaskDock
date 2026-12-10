@@ -41,11 +41,11 @@ The repository was cloned and used as the starting point for the audit, validati
 - **Conclusion:** The finding was valid and the fix is supported by code, tests, and recorded query-count measurements. These are local synthetic measurements, not production benchmarks.
 
 ### A-06 – N+1 queries in the admin-created-users list
-- **Priority:** Medium; **Current status:** Resolved in code; regression-test gap remains.
+- **Priority:** Medium; **Current status:** Resolved, with query-count scaling regression coverage.
 - **Cause:** The controller counted each user's project memberships without eager-loading the `teamProjects` relationship first.
 - **Impact:** Additional database queries could be issued for each listed user.
 - **How it was validated:** Reviewed `app/Http/Controllers/AdminCreatedUserController.php` and confirmed `createdUsers()->with('teamProjects')->get()` is used before iterating. The recorded SQLite in-memory synthetic comparison changed from 5 to 2 SELECT queries; the recorded total SQL query time changed from 0.76 ms to 0.26 ms, while the user counts remained the same (3 with projects and 1 without).
-- **Conclusion:** The code change and historical measurement support the fix. However, there is no dedicated A-06 query-count regression test, and the measurement was not reproduced for this report. It must not be presented as a production performance guarantee.
+- **Conclusion:** The code change and historical measurement support the fix. A dedicated regression test now compares SELECT counts for one and four created users and verifies that the count does not grow with the list size. The historical measurement was not reproduced for this report and must not be presented as a production performance guarantee.
 
 ## 2. False Positives and Overstated Findings
 
@@ -74,8 +74,8 @@ The repository was cloned and used as the starting point for the audit, validati
 | 3 – High – Needs Validation | A-04 | Potential cross-admin resource access; requires a clear multi-admin ownership policy and targeted tests. |
 | 4 – Medium (historical, fixed) | A-03 | Duplicate route could weaken dashboard authentication. |
 | 5 – Medium (fixed) | A-05 | N+1 queries increased database work on task lists. |
-| 6 – Medium (fixed; test gap) | A-06 | N+1 queries on the admin-created-users list; add a dedicated regression test. |
-| 7 – Medium – Open/Confirmed | A-08 | Empty migration `down()` method prevents a proper rollback of the added column/foreign key. |
+| 6 – Medium (fixed; regression test added) | A-06 | Eager loading and query-count scaling test cover the admin-created-users list; authorization/CRUD coverage remains open. |
+| 7 – Medium – Resolved | A-08 | `down()` now removes the `created_by` foreign key and column; rollback/reapplication test passed on SQLite in-memory. Other drivers remain unverified. |
 | 8 – Medium – Hardening | A-07 | Unbounded collections and in-memory calculations may become costly as data grows. |
 | 9 – Medium – Needs Validation | A-13 | Cascading deletion may remove owned projects and tasks; retention policy must be confirmed. |
 | 10 – Low – Hardening | A-09, A-10 | Improve role validation and handle duplicate project membership safely. |
@@ -83,11 +83,11 @@ The repository was cloned and used as the starting point for the audit, validati
 
 ## 4. Overall Validation Result
 
-The review validates at least five substantive findings (A-01, A-02, A-03, A-05, and A-06) using source inspection, tests, route-list evidence, recorded query counts, and Git history. The first three were security/authorization or routing defects in the historical implementation and are now resolved. A-05 and A-06 were query-efficiency findings addressed through eager loading; A-05 has regression tests, while A-06 still needs a dedicated regression test.
+The review validates at least five substantive findings (A-01, A-02, A-03, A-05, and A-06) using source inspection, tests, route-list evidence, recorded query counts, and Git history. The first three were security/authorization or routing defects in the historical implementation and are now resolved. A-05 and A-06 were query-efficiency findings addressed through eager loading; both now have regression tests, with A-06 guarded against query-count growth as list size increases.
 
 The validation also identified findings that should not be accepted uncritically. The CORS wildcard was not sufficient evidence of a confirmed vulnerability in the reviewed context, and no XSS issue was confirmed in the reviewed Blade templates. Several other findings remain conditional or require hardening rather than being confirmed exploitable defects.
 
-The full test history records 35 tests, 97 assertions, and 0 failures in both documented runs. The difference between the recorded durations (25.49 seconds and 6.56 seconds) is not, by itself, evidence of a performance improvement. Tests use SQLite in-memory and do not establish production MySQL behavior or complete application coverage.
+The full test history records two earlier runs of 35 tests, 97 assertions, and 0 failures, with durations of 25.49 seconds and 6.56 seconds. The difference between those durations is not, by itself, evidence of a performance improvement. During the current submission-readiness review, `php artisan test` completed with 37 tests, 112 assertions, 0 failures, in 19.03 seconds. Tests use SQLite in-memory and do not establish production MySQL behavior or complete application coverage. A-08 rollback/reapplication was also tested with SQLite in-memory; no other database driver was exercised.
 
 ## 5. Evidence Files
 

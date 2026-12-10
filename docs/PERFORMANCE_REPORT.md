@@ -5,7 +5,7 @@
 
 ## Summary
 
-The two recorded eager-loading changes address the N+1 patterns A-05 and A-06. A-05 has query-count regression tests. A-06 has a recorded before/after synthetic measurement in the audit report, but no dedicated test currently guards that controllers query count. A-07 remains a data-scale-dependent hardening concern.
+The two recorded eager-loading changes address the N+1 patterns A-05 and A-06. Both have regression tests: A-05 checks its established list query counts, while A-06 checks that SELECT count does not grow when the created-user list expands from one to four users. A-07 remains a data-scale-dependent hardening concern.
 
 ## A-05 — Task list N+1 queries
 
@@ -38,6 +38,7 @@ The two recorded eager-loading changes address the N+1 patterns A-05 and A-06. A
 
 The recorded reduction is 60% in SELECT count and approximately 65.8% in total SQL query time. These measurements were not reproduced for this report. No production engine or production data was used.
 
+- **Regression test:** [AdminCreatedUserEagerLoadingTest](../tests/Feature/AdminCreatedUserEagerLoadingTest.php) compares SELECT counts across requests with one and four created users, checks relation-loaded state, and verifies representative project statistics. It asserts no query-count growth rather than a fixed count. The test does not reproduce or assert the historical 5-to-2 measurement.
 - **Commit:** `aa60999` — *Optimize admin created users query with eager loading*.
 
 ## A-07 — Unbounded collections and in-memory calculations
@@ -52,4 +53,5 @@ The recorded reduction is 60% in SELECT count and approximately 65.8% in total S
 - A-05 uses SQLite in-memory, synthetic fixtures, and SELECT counts; it does not measure latency.
 - A-06s recorded SQL timing is aggregate query time on SQLite in-memory synthetic data, not request/controller elapsed time.
 - No benchmark, load test, production trace, execution plan, or live database was used for this report.
-- Full-suite test runs are documented separately: an earlier run took 25.49 seconds, while the later post-fix re-audit took 6.56 seconds. Both runs reported 35 tests, 97 assertions, and 0 failures. Execution time varies by environment and run conditions, so this duration difference alone is not evidence of a performance improvement. This report did not rerun tests.
+- Full-suite runs: the earlier documented run took 25.49 seconds and the later post-fix re-audit took 6.56 seconds; both reported 35 tests, 97 assertions, and 0 failures. The latest submission-readiness run took 19.03 seconds and reported 37 tests, 112 assertions, and 0 failures. Execution time varies by environment and run conditions, so differences alone are not evidence of a performance improvement.
+- The latest run and the A-06 regression test use the project's local SQLite in-memory test configuration; neither establishes production query performance or latency.

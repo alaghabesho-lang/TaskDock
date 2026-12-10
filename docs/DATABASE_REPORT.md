@@ -1,7 +1,7 @@
 # TaskDock Database and Eloquent Review
 
 **Review date:** 2026-12-09
-**Scope:** Migrations, relationships, constraints, eager loading, indexes, rollback behavior, and data lifecycle. This is a repository-source review; no migration, rollback, seeder, or database write was run.
+**Scope:** Migrations, relationships, constraints, eager loading, indexes, rollback behavior, and data lifecycle. A-08 rollback/reapplication was exercised by an isolated test using SQLite in-memory; no migration was run against a persistent or production database.
 
 ## Schema and relationship overview
 
@@ -21,16 +21,16 @@
 
 ### A-06 — Project membership counts
 
-**Status: Resolved.** [AdminCreatedUserController](../app/Http/Controllers/AdminCreatedUserController.php) eager-loads `teamProjects` when fetching created users. The existing synthetic SQLite in-memory comparison recorded SELECT queries 5→2 and Total SQL Query Time 0.76→0.26 ms. User counts remained 3 with projects and 1 without projects. These are historical local measurements, not live-database benchmarks.
+**Status: Resolved.** [AdminCreatedUserController](../app/Http/Controllers/AdminCreatedUserController.php) eager-loads `teamProjects` when fetching created users. The historical synthetic SQLite in-memory comparison recorded SELECT queries 5→2 and Total SQL Query Time 0.76→0.26 ms. User counts remained 3 with projects and 1 without projects. The added [AdminCreatedUserEagerLoadingTest](../tests/Feature/AdminCreatedUserEagerLoadingTest.php) verifies that SELECT count does not grow when the result set increases from one to four created users. These are local test results, not live-database benchmarks.
 
 ## Findings and validation needs
 
-### A-08 — Migration rollback does not reverse the change
+### A-08 — Historical migration rollback defect (resolved)
 
-- **Severity/status:** Medium — **Open / Confirmed**.
-- **Evidence:** [2026_08_18_010315_add_created_by_to_tasks_table.php](../database/migrations/2026_08_18_010315_add_created_by_to_tasks_table.php) adds `created_by` and its foreign key in `up()`, but the `down()` schema callback is empty.
-- **Impact:** Rolling back this migration would not restore the prior `tasks` schema and may interfere with rollback/re-application.
-- **Recommended action:** Implement a reverse operation that removes the foreign key and column in an engine-compatible order, then validate using a disposable test database before deployment. No rollback was attempted for this review.
+- **Severity/status:** Medium — **Resolved**.
+- **Historical issue:** The earlier `down()` implementation did not remove the `created_by` column or foreign key.
+- **Current implementation:** [2026_08_18_010315_add_created_by_to_tasks_table.php](../database/migrations/2026_08_18_010315_add_created_by_to_tasks_table.php) drops the foreign key before the column on non-SQLite engines. On SQLite it skips the explicit `dropForeign()` call and drops the column.
+- **Validation:** [CreatedByMigrationTest](../tests/Feature/CreatedByMigrationTest.php) rolls back and reapplies the migration on SQLite in-memory, verifying the column is absent then restored. The focused run passed; non-SQLite rollback was not executed, so driver-specific behavior remains unverified.
 
 ### A-11 — Pivot index may not serve project-first lookups
 
@@ -55,4 +55,4 @@
 
 ## Limitations
 
-No live schema, `.env`, production database, migration execution, rollback, seed, or EXPLAIN plan was accessed. SQLite in-memory figures are from recorded test measurements and do not establish production-engine behavior.
+No live schema, `.env`, production database, seeder, or EXPLAIN plan was accessed. The A-08 migration rollback/reapplication test ran only on SQLite in-memory; the SQL measurements are local recorded results and do not establish production-engine behavior.
